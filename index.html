@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica Touchstart</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white; /* Pantalla blanca */
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      touch-action: manipulation; /* evita zoom o desplazamientos accidentales */
+    }
+
+    .circulo {
+      position: absolute;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    const body = document.body;
+
+    // Evento touchstart: cuando se toca la pantalla
+    body.addEventListener('touchstart', (e) => {
+      e.preventDefault(); // Evita comportamiento por defecto (como el zoom o scroll)
+      
+      const toque = e.touches[0]; // Tomamos el primer toque
+      const x = toque.clientX;
+      const y = toque.clientY;
+
+      const circulo = document.createElement('div');
+      circulo.classList.add('circulo');
+
+      // Centramos el círculo en el punto del toque
+      circulo.style.left = `${x - 25}px`;
+      circulo.style.top = `${y - 25}px`;
+
+      // Asignamos un color aleatorio
+      circulo.style.backgroundColor = getRandomColor();
+
+      // Agregamos el círculo al body
+      body.appendChild(circulo);
+
+      // Opcional: que desaparezca después de unos segundos
+      setTimeout(() => {
+        circulo.remove();
+      }, 2000);
+    });
+
+    // Función para generar colores aleatorios
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+  </script>
+
+</body>
+</html>
