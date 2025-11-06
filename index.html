@@ -12,7 +12,7 @@
       height: 100vh;
       overflow: hidden;
       position: relative;
-      touch-action: manipulation; /* evita zoom o desplazamientos accidentales */
+      touch-action: manipulation;
     }
 
     .circulo {
@@ -20,6 +20,7 @@
       border-radius: 50%;
       width: 50px;
       height: 50px;
+      transition: opacity 0.3s ease;
     }
   </style>
 </head>
@@ -27,32 +28,46 @@
 
   <script>
     const body = document.body;
+    let circuloActual = null; // Guardará el círculo activo
 
-    // Evento touchstart: cuando se toca la pantalla
+    // Cuando el usuario toca la pantalla
     body.addEventListener('touchstart', (e) => {
-      e.preventDefault(); // Evita comportamiento por defecto (como el zoom o scroll)
-      
-      const toque = e.touches[0]; // Tomamos el primer toque
+      e.preventDefault();
+
+      const toque = e.touches[0];
       const x = toque.clientX;
       const y = toque.clientY;
 
-      const circulo = document.createElement('div');
-      circulo.classList.add('circulo');
+      circuloActual = document.createElement('div');
+      circuloActual.classList.add('circulo');
+      circuloActual.style.left = `${x - 25}px`;
+      circuloActual.style.top = `${y - 25}px`;
+      circuloActual.style.backgroundColor = getRandomColor();
 
-      // Centramos el círculo en el punto del toque
-      circulo.style.left = `${x - 25}px`;
-      circulo.style.top = `${y - 25}px`;
+      body.appendChild(circuloActual);
+    });
 
-      // Asignamos un color aleatorio
-      circulo.style.backgroundColor = getRandomColor();
+    // Mientras mueve el dedo (opcional, se puede dejar o quitar)
+    body.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (circuloActual) {
+        const toque = e.touches[0];
+        const x = toque.clientX;
+        const y = toque.clientY;
+        circuloActual.style.left = `${x - 25}px`;
+        circuloActual.style.top = `${y - 25}px`;
+      }
+    });
 
-      // Agregamos el círculo al body
-      body.appendChild(circulo);
-
-      // Opcional: que desaparezca después de unos segundos
-      setTimeout(() => {
-        circulo.remove();
-      }, 2000);
+    // Cuando levanta el dedo (el círculo desaparece)
+    body.addEventListener('touchend', () => {
+      if (circuloActual) {
+        circuloActual.style.opacity = '0';
+        setTimeout(() => {
+          circuloActual.remove();
+          circuloActual = null;
+        }, 300); // desaparece suavemente
+      }
     });
 
     // Función para generar colores aleatorios
@@ -66,3 +81,4 @@
 
 </body>
 </html>
+
